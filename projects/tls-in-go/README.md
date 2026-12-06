@@ -304,6 +304,8 @@ Stop the server and start it with `-mtls`:
 
 ## What I checked
 
+<img width="1920" height="1080" alt="Screenshot From 2026-12-06 17-05-35" src="https://github.com/user-attachments/assets/e40d2852-49a3-41fc-a588-7f8a79554fd4" />
+
 I tested the project by running the commands in a terminal, including the failure cases. The results below come from the real output.
 
 | Check | Expected | Result |
