@@ -6,7 +6,7 @@
 
 ## 📍 Why This Matters for DevOps
 
-Every command you run in Bash returns an **exit code** when it finishes. Every shell script, every `Dockerfile` line, every GitHub Actions step, every Ansible task — they all depend on exit codes to decide "did this work? should I continue?"
+Every command you run in Bash returns an **exit code** when it finishes. Every Shell scripts, Dockerfiles, GitHub Actions steps, and Ansible tasks  — they all depend on exit codes to decide "did this work? should I continue?"
 
 If you've ever written:
 ```yaml

@@ -122,12 +122,12 @@ Every arrow uses a concept from this note set:
 
 ## 📚 Reading Order
 
-| # | Note | What it covers | Read time |
-|---|---|---|---|
-| 1 | [`1-ps-command.md`](./1-ps-command.md) | `ps` basics, `ps -ef`, `ps aux`, `ps -u`/`-g`, `ps -ejH` (tree), `grep` filtering | ~8 min |
-| 2 | [`2-top-command.md`](./2-top-command.md) | `top` layout (summary + process table), all interactive keys, column meanings | ~8 min |
-| 3 | [`3-exit-codes-operators.md`](./3-exit-codes-operators.md) | Exit codes (0-255 reference), `&&`/`||`/`;` operators, `$()` subcommands | ~8 min |
-| 4 | [`4-process-control.md`](./4-process-control.md) | `jobs`/`bg`/`fg`, `nice` (-20 to 19), `nohup` + `nohup.out` | ~8 min |
+| # | Note | What it covers |
+|---|---|---|
+| 1 | [`1-ps-command.md`](./1-ps-command.md) | `ps` basics, `ps -ef`, `ps aux`, `ps -u`/`-g`, `ps -ejH` (tree), `grep` filtering |
+| 2 | [`2-top-command.md`](./2-top-command.md) | `top` layout (summary + process table), all interactive keys, column meanings |
+| 3 | [`3-exit-codes-operators.md`](./3-exit-codes-operators.md) | Exit codes (0-255 reference), `&&`/`||`/`;` operators, `$()` subcommands |
+| 4 | [`4-process-control.md`](./4-process-control.md) | `jobs`/`bg`/`fg`, `nice` (-20 to 19), `nohup` + `nohup.out` |
 
 Read them in order — each builds on the previous, and together they form a complete process management toolkit.
 
