@@ -506,7 +506,7 @@ Docker adds more on top — image layering, registries, port mapping, volumes �
 
 The kernel-level deep dive for this material — including the full namespace type reference, the `/proc/<pid>/ns/` inspection, and the veth-pair networking lab — lives in the Linux foundation chapter:
 
-🔗 [`../../linux/16-linux-container-from-scratch/`](../../linux/16-linux-container-from-scratch/)
+🔗 [`../../linux/16-linux-container-from-scratch/`](../../../linux/16-linux-container-from-scratch/README.md)
 
 | Chapter | Content |
 |---|---|
