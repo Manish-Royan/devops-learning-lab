@@ -157,12 +157,12 @@ awk '{print $9}' /var/log/nginx/access.log | sort | uniq -c | sort -rn
 
 ## 📚 Reading Order
 
-| # | Note | What it covers | Read time |
-|---|---|---|---|
-| 1 | [`1-awk.md`](./1-awk.md) | AWK: records/fields, `$1`/`$2`/`NR`/`NF`/`$NF`, pattern matching, CSV delimiters, filtering, functions (`gsub`/`length`/`toupper`), `BEGIN`/`END` blocks, scripting | ~15 min |
-| 2 | [`2-sed.md`](./2-sed.md) | SED: Pattern Space, viewing (`p`/`-n`), substitution (`s/old/new/g`/`-i`), deletion (`d`), insertion (`a`/`i`/`c`), regex anchors, POSIX classes | ~12 min |
+| # | Note | What it covers |
+|---|---|---|
+| 1 | [`1-awk.md`](./1-awk.md) | AWK: records/fields, `$1`/`$2`/`NR`/`NF`/`$NF`, pattern matching, CSV delimiters, filtering, functions (`gsub`/`length`/`toupper`), `BEGIN`/`END` blocks, scripting |
+| 2 | [`2-sed.md`](./2-sed.md) | SED: Pattern Space, viewing (`p`/`-n`), substitution (`s/old/new/g`/`-i`), deletion (`d`), insertion (`a`/`i`/`c`), regex anchors, POSIX classes |
 
-Read AWK first (it's the more powerful tool), then SED (the scalpel). Then practice chaining them together.
+Read AWK first, then SED. Then practice chaining them together.
 
 ---
 
