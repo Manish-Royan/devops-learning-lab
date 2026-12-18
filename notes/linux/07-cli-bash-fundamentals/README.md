@@ -8,7 +8,7 @@
 
 Everything you do as a DevOps engineer — editing configs on a remote server, inspecting logs, compressing artifacts for deployment, chaining commands in a pipeline — runs through the command line. There's no GUI on a production server. There's no "open in TextEdit." There's just you, a shell, and the toolkit in this note.
 
-By the end of today, you'll be able to:
+This chapter covers:
 - Edit any file on any server (Nano for quick fixes, Vim for power)
 - View logs of any size efficiently (`less`, `tail -f`)
 - Create, copy, move, and (carefully!) delete files and directories
@@ -17,8 +17,6 @@ By the end of today, you'll be able to:
 - Match files precisely with wildcards
 - Redirect any stream (`>`, `>>`, `2>`, `2>/dev/null`, `<`)
 - Chain commands into pipelines (`|`)
-
-Let's go.
 
 ---
 
@@ -57,7 +55,7 @@ A lightweight, beginner-friendly command-line editor. No modes, no learning curv
 
 ### 🟣 Vim (Vi Improved) — The Modal Powerhouse
 
-Vim is a **modal editor** — meaning what your keystrokes do *depends on which mode you're in*. This is the part that confuses beginners, but it's also what makes Vim insanely efficient once it clicks.
+Vim's keystrokes depend on which mode you're in. That's the part people find hardest at first — and it's what makes Vim efficient once you're used to it.
 
 #### 📜 A Brief History of Vim
 
@@ -128,13 +126,13 @@ Vim has multiple modes, but the two you'll use 95% of the time are:
 
 > 💡 **The #1 Vim survival tip:** If you're stuck and don't know what mode you're in, **press `Esc` twice** to guarantee you're in Command Mode, then `:q!` to exit without saving. This is the "panic exit" — memorize it.
 
-> 🧭 **DevOps angle:** Vim is on most Linux server, Docker container, rescue environment. Nano often isn't. If you can't escape Vim, you can't survive production. Learn at least: `i`, `Esc`, `:wq`, `:q!`. That's the minimum viable Vim.
+> 🧭 **DevOps angle:** Vim is on most Linux servers, Docker containers, and rescue environments. Nano often isn't. If you can't escape Vim, you can't survive production. Learn at least: `i`, `Esc`, `:wq`, `:q!`. That's the minimum viable Vim.
 
 ---
 
 ## 2️⃣ Reading & Viewing Files
 
-You'll spend a surprising amount of time reading files — logs, configs, scripts, output. Different tools for different jobs:
+Reading files — logs, configs, scripts, output — is a large part of daily work. Different tools for different jobs:
 
 | Command | Syntax | Key Characteristics |
 |---|---|---|
@@ -283,7 +281,7 @@ mv file.txt /target/dir/                 # move a file to another directory
 | **`rm -rf folder/`** | Force recursive deletion — **no confirmation prompts** |
 | **`rm -i file*`** | Interactive mode — prompts for y/n confirmation before each deletion |
 
-> 🚨 **Safety rule:** Always review your target before pressing Enter on `rm -rf`. Double-check you're in the right directory (`pwd`). Consider using `rm -i` for bulk deletions — the extra "y/n" prompts have saved many careers.
+> 🚨 **Safety rule:** Always review your target before pressing Enter on `rm -rf`. Double-check you're in the right directory (`pwd`). Consider using `rm -i` for bulk deletions — the extra "y/n" prompts catch mistakes before they run.
 
 > 🧭 **DevOps horror story:** Someone runs `rm -rf $VAR/*` where `$VAR` is unexpectedly empty — the command becomes `rm -rf /*` and deletes the entire system. Always quote variables: `rm -rf "$VAR"/*` and check `$VAR` is set first. This has happened at real companies.
 
@@ -652,7 +650,7 @@ cat /var/log/nginx/access.log | awk '{print $1}' | sort | uniq -c | sort -rn | h
 find / -type f -name "*.conf" -print0 2>/dev/null | xargs -0 du -h
 ```
 
-Each command does one thing well — the pipe composes them into something powerful. This is the Unix philosophy from Day 1, now in action.
+Each command does one thing well — the pipe composes them into something more powerful. This is the Unix philosophy from [`chapter-01 `](../01-unix-to-linux-and-distros/README.md) in practice. 
 
 ### 🔄 Background Processes with `&` and `kill`
 
