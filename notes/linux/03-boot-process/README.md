@@ -1,6 +1,6 @@
 # 🐧 Linux Learning Journey: The Boot Process (Power Button → Login Prompt)
 
-> **Goal:** Understand every step from the moment you press power to the moment you see a login prompt — because in DevOps, you'll troubleshoot boot failures, rescue broken GRUB, and debug services that refuse to start.
+> **Goal:** Understand every step from the moment you press power to the moment you see a login prompt — because in DevOps, you'll troubleshoot boot failures, rescue broken GRUB, and debug services that won't start.
 
 ---
 
@@ -8,7 +8,7 @@
 
 Day 1 we covered what Linux *is*. Day 2 we learned to *use* the shell. Today we go under the hood: **how does a Linux machine actually come to life?**
 
-You might think this is academic. It's not. Consider these real-world DevOps scenarios:
+Consider these real-world DevOps scenarios:
 
 - A production server reboots after a kernel update and **never comes back** — stuck at a GRUB prompt. Do you know how to rescue it?
 - A cloud VM fails to boot because the `initramfs` can't find the root filesystem. Can you diagnose it?
@@ -79,7 +79,7 @@ When you press the power button, the same sequence fires whether you're starting
 
 Power flows to the motherboard and every component — CPU, RAM, disk, NIC. The machine is now "alive" but has no idea what to do.
 
-### 🧠 The CPU's Dirty Little Secret
+### 🧠 What the CPU Does at Power-Up
 
 Here's something that surprises most beginners: **the CPU is the brain of the computer, but on first startup, it doesn't know what to do.** It's a blank slate. No program counter, no instructions queued.
 
@@ -180,7 +180,7 @@ The MBR is the **first sector** of a bootable device, and it's tiny — just **5
    └───────────────────┴──────────────────┴─────────────────┘
 ```
 
-- **Boot Loader Code (446 bytes):** A tiny code snippet whose only job is to load the *next* stage of the bootloader (in Linux, this is **GRUB**). It's too small to do anything fancy — it just hands off to something bigger.
+- **Boot Loader Code (446 bytes):** A tiny code snippet whose only job is to load the *next* stage of the bootloader (in Linux, this is **GRUB**). It's a small loader whose only job is to load the next stage — **GRUB**.
 - **Partition Table (64 bytes):** Tells the bootloader and OS where each partition lives on the disk. Each partition entry takes 16 bytes, so MBR supports a maximum of **4 primary partitions** (or 3 primary + 1 extended).
 - **Boot Signature (2 bytes):** A magic marker (`0x55 0xAA`) that tells the firmware "yes, this is a valid MBR — you may proceed." Without it, the firmware rejects the disk as non-bootable.
 
@@ -256,7 +256,8 @@ But GRUB2 is what you'll see 95% of the time.
    └───────────────────────────────────────────────────┘
 ```
 
-> 🧭 **DevOps angle:** Ever seen a server stuck at a `grub>` prompt with a blinking cursor? That's GRUB's rescue shell — it means GRUB loaded but couldn't find its config or the kernel. Knowing how to manually load a kernel from the `grub>` prompt (`linux /boot/vmlinuz...`, `initrd /boot/initrd...`, `boot`) is a production lifesaver. We'll cover GRUB rescue in detail later.
+> 🧭 **DevOps angle:** Ever seen a server stuck at a `grub>` prompt with a blinking cursor? That's GRUB's rescue shell — it means GRUB loaded but couldn't find its config or the kernel. Knowing how to manually load a kernel from the `grub>` prompt
+(`linux /boot/vmlinuz...`, `initrd /boot/initrd...`, `boot`) is a useful rescue technique.
 
 ---
 
@@ -317,7 +318,7 @@ Then, using the drivers and modules provided by `initramfs`, the kernel:
 
 The kernel can't load these drivers from the root filesystem *because it hasn't mounted the root filesystem yet* — classic chicken-and-egg. Initramfs breaks the cycle by shipping the necessary drivers *in RAM*.
 
-> 🧭 **DevOps angle:** If you've ever updated a kernel and rebooted into a "kernel panic — unable to mount root fs" error, it's almost always an `initramfs` problem — the new kernel didn't regenerate its initramfs with the right storage drivers. On Debian/Ubuntu: `update-initramfs -u -k all`. On RHEL: `dracut --regenerate-all`. This is a DevOps interview question that comes up constantly.
+> 🧭 **DevOps angle:** If you've ever updated a kernel and rebooted into a "kernel panic — unable to mount root fs" error, it's almost always an `initramfs` problem — the new kernel didn't regenerate its initramfs with the right storage drivers. On Debian/Ubuntu: `update-initramfs -u -k all`. On RHEL: `dracut --regenerate-all`.
 
 ---
 
@@ -382,7 +383,7 @@ The default is stored as a symlink: `/etc/systemd/system/default.target → /lib
 
 Legacy init systems started services **sequentially** — one after another, based on rigid dependency ordering. If service A took 10 seconds to start, service B waited 10 seconds before even trying.
 
-Systemd starts services **in parallel**, using dependency graphs to figure out what *can* start simultaneously. The result: dramatically faster boot times.
+Systemd starts services **in parallel**, using dependency graphs to figure out what *can* start simultaneously. The result is **faster boot times**.
 
 ```
    Legacy Init (SysVinit) — Sequential:
