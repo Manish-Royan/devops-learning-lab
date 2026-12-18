@@ -18,7 +18,7 @@ By the end of this note, you'll be able to sit at any Linux box and feel at home
 
 ## 1️⃣ How to Run Linux
 
-Before you can use Linux, you need to *run* Linux. There are several ways — each with trade-offs a DevOps engineer should understand.
+Linux has to be *running* before you can use it. There are several ways to run it. — each with trade-offs a DevOps engineer should understand.
 
 ### 🖥️ Virtual Machines (VMs)
 
@@ -165,13 +165,13 @@ Press **Tab** to auto-complete commands and paths.
 - Type `cd /h` then press Tab → becomes `cd /home`
 - Press **Tab twice** when there are multiple matches → see all options
 
-> 💡 **Speed tip:** Tab completion isn't just about speed — it's about *accuracy*. It prevents typos that would otherwise cause "file not found" errors or, worse, point to the wrong file in production. Use it religiously.
+> 💡 **Speed tip:** Tab completion prevents typos that would otherwise cause "file not found" errors or, worse, point to the wrong file in production.
 
 ---
 
 ## 4️⃣ Commands, Arguments & the `/bin` Directory
 
-Now let's actually run something.
+The commands below show how this works in practice.
 
 ### 📋 `ls` — List Directory Contents
 
@@ -222,13 +222,13 @@ So when you type `ls`, Bash looks in known locations and runs `/bin/ls`. That's 
          bash, grep, ...
 ```
 
-> 🧭 **DevOps note:** Other important sibling directories you'll meet soon: `/sbin` (system binaries for root), `/usr/bin` (most user programs), `/etc` (configuration files), `/var` (logs & runtime data), `/home` (user data). We'll cover these in detail on the filesystem day.
+> 🧭 **DevOps note:** Other important sibling directories: `/sbin` (system binaries for root), `/usr/bin` (most user programs), `/etc` (configuration files), `/var` (logs & runtime data), `/home` (user data).
 
 ---
 
 ## 5️⃣ Flags & Options
 
-A **flag** (also called an option) modifies how a command executes. Flags are the single biggest source of CLI power — and the single biggest source of beginner confusion.
+A **flag** (also called an option) modifies how a command executes. Flags are the single biggest source of CLI power.
 
 ### ⚙️ Flag Syntax — One Dash vs Two Dashes
 
@@ -325,7 +325,7 @@ If you run `mysql -u root -pMySecret123`, that password is now in `~/.bash_histo
 
 ### ⏪ `Ctrl + R` — Reverse Intelligent Search
 
-This is the single most underrated CLI skill. Press **`Ctrl + R`**, then start typing — Bash interactively searches *backwards* through your history and shows matching commands in real time.
+Press **`Ctrl + R`**, then start typing — Bash interactively searches *backwards* through your history and shows matching commands in real time.
 
 ```
 (reverse-i-search)`docker': docker run -it ubuntu bash
@@ -346,7 +346,7 @@ E: Could not open lock file - are you root?
 $ sudo !!            # becomes: sudo apt install nginx
 ```
 
-Forgot `sudo`? `sudo !!` is your friend. You'll use this daily.
+Forgot `sudo`? `sudo !!` prepends it and reruns the last command.
 
 ### 🧹 `Ctrl + L` — Clear the Screen
 
@@ -356,7 +356,7 @@ Don't type `clear` — just press **`Ctrl + L`**. Same effect, faster.
 
 ## 7️⃣ The Power of Ctrl — Shortcuts & the Yank Buffer
 
-The Ctrl key unlocks a whole second layer of CLI editing. Learn these once and you'll never reach for the mouse again.
+The Ctrl key unlocks a whole second layer of CLI editing.
 
 ### ⌨️ The Ctrl Shortcut Cheat Sheet
 
@@ -513,7 +513,7 @@ The full signal list (`kill -l`) includes dozens of signals, but as a DevOps eng
 | **Yank buffer** | Separate from clipboard — `Ctrl+K/U` cuts, `Ctrl+Y` pastes back. |
 | **Signals** | Messages to running programs expressing *intent* — the program decides how to handle. |
 | **SIGINT / `Ctrl+C`** | Polite "please stop" — program can catch and clean up. |
-| **SIGQUIT / `Ctrl+D`** | Ends the entire terminal session. |
+| **`Ctrl + D`** | EOF character — not a signal. Exits shells at prompt. |
 | **SIGTERM** | Graceful shutdown signal, typically sent by OS during shutdown. |
 | **SIGKILL / `kill -9`** | Brutal, instant kill — no cleanup possible. Last resort. |
 | **`kill -l`** | Lists all available signals. |
