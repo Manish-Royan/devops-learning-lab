@@ -122,11 +122,11 @@ Every box in that flow uses a concept from this note set:
 
 ## 📚 Reading Order
 
-| # | Note | What it covers | Read time |
-|---|---|---|---|
-| 1 | [`1-memory-user-facing.md`](./1-memory-user-facing.md) | RAM, page cache, virtual memory, swap, swappiness, OOM killer, huge pages, overcommit, monitoring tools | ~15 min |
-| 2 | [`2-memory-kernel-internals.md`](./2-memory-kernel-internals.md) | Page tables (4-level), TLB, page faults, VMAs, struct page, mem_map, sparse memory, compound pages/folios, virtual address layout | ~15 min |
-| 3 | [`3-monitoring-commands.md`](./3-monitoring-commands.md) | `df`, `du`, `free` — flags, use cases, practical examples | ~7 min |
+| # | Note | What it covers |
+|---|---|---|
+| 1 | [`1-memory-user-facing.md`](./1-memory-user-facing.md) | RAM, page cache, virtual memory, swap, swappiness, OOM killer, huge pages, overcommit, monitoring tools |
+| 2 | [`2-memory-kernel-internals.md`](./2-memory-kernel-internals.md) | Page tables (4-level), TLB, page faults, VMAs, struct page, mem_map, sparse memory, compound pages/folios, virtual address layout |
+| 3 | [`3-monitoring-commands.md`](./3-monitoring-commands.md) | `df`, `du`, `free` — flags, use cases, practical examples |
 
 Read them in order — Piece 2 builds on Piece 1, and Piece 3 is the practical toolbox for both.
 

@@ -43,7 +43,7 @@ On Windows, you might see **4 GB used, 12 GB free**, and feel great about that f
 
 > **Linux's philosophy: "Idle RAM is wasted RAM."**
 
-Linux will actively go out and **use that free memory to make your system faster**. This is by design. It's not a bug. It's not a memory leak. It's Linux being clever.
+Linux will actively go out and **use that free memory to make your system faster**. This is by design — Linux uses idle memory for caching, not because of a bug or a memory leak.
 
 ```
    WINDOWS MENTAL MODEL:              LINUX MENTAL MODEL:
@@ -150,13 +150,13 @@ Swap:          2.0Gi     0B    2.0Gi
 | **`buff/cache`** | Page cache + buffers — busy caching, but **instantly released when needed** (10 GB) |
 | **`available`** | **Estimates how much memory is actually available for starting new applications** (9.9 GB) |
 
-> 💡 Next time you see almost zero `free` but a healthy `available` — take a deep breath. Your system is doing just fine.
+> 💡 A healthy `available` with low `free` is normal Linux behavior.
 
 ---
 
 ## 5️⃣ Virtual Memory — The Elegant Abstraction
 
-Let's zoom out for a second. **Virtual memory** is one of those concepts that sounds intimidating but is actually super elegant.
+**Virtual memory** is one of those concepts that sounds intimidating but is actually super elegant.
 
 ### 🏢 The Office Building Analogy
 

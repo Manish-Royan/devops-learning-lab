@@ -221,7 +221,7 @@ A PTE contains more than just the physical address:
 
 ## 5️⃣ Huge Pages — Cutting Steps from the Walk
 
-Now you can understand *why* huge pages help. The page table walk is 4 levels deep — that's 4 memory lookups per translation (when the TLB misses). Huge pages **cut the walk short**.
+The page table walk is 4 levels deep — that's 4 memory lookups per translation (when the TLB misses). Huge pages **cut the walk short**.
 
 ### 📏 How Huge Pages Work in the Page Table
 
@@ -253,7 +253,7 @@ Instead of going all the way down to the PTE before pointing to a memory chunk, 
 
 ## 6️⃣ The Present Bit and Swap Tracking
 
-Here's something cool the page table enables: **swapping pages in and out**.
+The page table enables **swapping pages in and out**.
 
 At the end of each page table entry, there's a **present bit**. When it's set to `0`, it means **this entry is not currently in memory** (it's been swapped out).
 
