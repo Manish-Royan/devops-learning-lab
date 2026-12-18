@@ -108,9 +108,7 @@ In 1991, if you wanted a Unix-like OS, your options were:
 2. Use BSD — but the BSD lawsuit made its licensing uncertain at the time
 3. Use MINIX — but its license forbade commercial use, and it was meant for teaching only
 
-Linus wanted a **free, open-source, production-grade** Unix-like kernel for his 386 PC. So he wrote one. He announced it on the `comp.os.minix` newsgroup with the famously humble line: *"I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu)..."*
-
-The rest is history.
+Linus wanted a **free, open-source, production-grade** Unix-like kernel for his 386 PC. So he wrote one. He announced it on the `comp.os.minix` newsgroup with his announcement quote: *"I'm doing a (free) operating system (just a hobby, won't be big and professional like gnu)..."*
 
 ### 🔁 UNIX → Linux Lineage at a Glance
 
@@ -263,7 +261,7 @@ A **distribution (distro)** is what you get when someone takes:
                          └─────────────────┘
 ```
 
-### 🆚 Debian Family vs Red Hat Family (the two you'll meet in DevOps)
+### 🆚 Debian Family vs Red Hat Family 
 
 | Aspect | Debian / Ubuntu | Red Hat / RHEL / Fedora |
 |---|---|---|
