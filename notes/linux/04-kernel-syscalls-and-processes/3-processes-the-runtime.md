@@ -34,7 +34,7 @@ That terminal you just opened. The browser sitting in the background. The quiet 
 
 Every arrow is a "created by" relationship. Every process traces back to **PID 1** — which on modern Linux is `systemd`. (We covered this in [Day 3 — The Boot Process](../03-boot-process/README.md).) 
 
-> **Linux gives us just three primitives for the whole job: `fork`, `exec`, and `clone`. Three. That's it.**
+> **Linux gives us just three primitives for the whole job: `fork`, `exec`, and `clone`.**
 
 ---
 
@@ -412,7 +412,7 @@ It's the **portable, safe** way to do what `fork`+`exec` does — defined by POS
 
 ---
 
-## 9️⃣ You've Been Using These All Along
+## 9️⃣ Where These Primitives Show Up
 
 You've been using all of this your whole career, probably without noticing:
 
