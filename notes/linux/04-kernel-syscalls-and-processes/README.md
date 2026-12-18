@@ -8,7 +8,7 @@
 
 Every DevOps engineer eventually asks: **"When I run `cat file.txt`, what actually happens between my terminal and the hardware?"**
 
-The answer is a three-part story, and the three topics I learned today are the three layers of that story:
+The answer is a three-part story — three layers:
 
 1. **POSIX** — the *contract*. It defines what the valid requests are. "If you call yourself a Unix-like OS, you must honor these calls."
 2. **System calls (syscalls)** — the *mechanism*. The actual bridge between user space and kernel space. The controlled gate.
@@ -144,11 +144,11 @@ Every arrow crossing into the kernel is a **syscall**. Every syscall is **define
 
 ## 📚 Reading Order
 
-| # | Note | What it covers | Read time |
-|---|---|---|---|
-| 1 | [`1-posix-the-contract.md`](./1-posix-the-contract.md) | History, file descriptors, signals, pipes, threads, compliance | ~10 min |
-| 2 | [`2-system-calls-the-bridge.md`](./2-system-calls-the-bridge.md) | User/kernel space, 5-step syscall lifecycle, glibc, syscall catalog | ~10 min |
-| 3 | [`3-processes-the-runtime.md`](./3-processes-the-runtime.md) | fork, exec, clone, COW, zombies, threads, containers | ~12 min |
+| # | Note | What it covers |
+|---|---|---|
+| 1 | [`1-posix-the-contract.md`](./1-posix-the-contract.md) | History, file descriptors, signals, pipes, threads, compliance |
+| 2 | [`2-system-calls-the-bridge.md`](./2-system-calls-the-bridge.md) | User/kernel space, 5-step syscall lifecycle, glibc, syscall catalog |
+| 3 | [`3-processes-the-runtime.md`](./3-processes-the-runtime.md) | fork, exec, clone, COW, zombies, threads, containers |
 
 Read them in order — each builds on the previous.
 
