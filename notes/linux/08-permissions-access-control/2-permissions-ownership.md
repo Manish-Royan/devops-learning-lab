@@ -126,7 +126,7 @@ The letters always stand for the same three actions, but **how they behave depen
 
 ### ⚠️ The Directory Trap
 
-This is the #1 confusion point for beginners:
+Directory permissions work differently from file permissions:
 
 ```
    ┌──────────────────────────────────────────────────────────────┐

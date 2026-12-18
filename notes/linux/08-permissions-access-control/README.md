@@ -126,8 +126,6 @@ Every path uses a concept from this note set:
 
 ## 📚 Reading Order
 
-Here's the table with the "Read time" column removed:
-
 | # | Note | What it covers |
 |---|---|---|
 | 1 | [`1-users-groups-sudo.md`](./1-users-groups-sudo.md) | Users, groups, `whoami`/`id`, `useradd`/`passwd`/`userdel`/`usermod`, `sudo`, root, Principle of Least Power, `/etc/passwd` |
