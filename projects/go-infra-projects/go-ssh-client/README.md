@@ -1,6 +1,6 @@
 # Project: Go SSH Client
 
-A small command-line program in Go that logs in to a Linux machine over SSH with private keys, verifies the server's identity against `known_hosts`, runs one command and prints the result. It is the practical follow-up to the [SSH chapter](../../notes/linux/12-ssh-depth-study/README.md).
+A small command-line program in Go that logs in to a Linux machine over SSH with private keys, verifies the server's identity against `known_hosts`, runs one command and prints the result. It is the practical follow-up to the [SSH chapter](../../../notes/linux/12-ssh-depth-study/README.md).
 
 | | |
 |---|---|
@@ -86,7 +86,7 @@ sequenceDiagram
 
 The private key never leaves the local machine. Only the signature is sent.
 
-> **Terminology:** the Go library describes the proof as the private key *signing* the server's challenge, and the server *verifying* the signature with the public key. [5. SSH key authentication](../../notes/linux/12-ssh-depth-study/5-ssh-key-authentication.md) explains the same idea as the server encrypting a random value and the client decrypting it. Both describe a proof that only the holder of the private key can give.
+> **Terminology:** the Go library describes the proof as the private key *signing* the server's challenge, and the server *verifying* the signature with the public key. [5. SSH key authentication](../../../notes/linux/12-ssh-depth-study/5-ssh-key-authentication.md) explains the same idea as the server encrypting a random value and the client decrypting it. Both describe a proof that only the holder of the private key can give.
 
 ---
 
@@ -98,7 +98,7 @@ This program uses `knownhosts.New(...)` instead.
 
 - The server's public key must already be listed in `~/.ssh/known_hosts`.
 - If the key is missing or does not match, the connection is refused.
-- This is the same check the `ssh` command performs when it asks whether to trust a fingerprint on the first connection (see [4. Connection handshake](../../notes/linux/12-ssh-depth-study/4-connection-handshake.md)). Because the program cannot ask that question, the server has to be trusted beforehand, which is why setup step 4 exists.
+- This is the same check the `ssh` command performs when it asks whether to trust a fingerprint on the first connection (see [4. Connection handshake](../../../notes/linux/12-ssh-depth-study/4-connection-handshake.md)). Because the program cannot ask that question, the server has to be trusted beforehand, which is why setup step 4 exists.
 
 ---
 
@@ -135,7 +135,7 @@ chmod 600 ~/.ssh/authorized_keys
 ```
 
 > **Risk:** `>>` appends to the file. A single `>` would overwrite `authorized_keys` and remove every key already authorized.
-> **Safer way:** `ssh-copy-id localhost` adds the key without touching the existing ones (see [5. SSH key authentication](../../notes/linux/12-ssh-depth-study/5-ssh-key-authentication.md)).
+> **Safer way:** `ssh-copy-id localhost` adds the key without touching the existing ones (see [5. SSH key authentication](../../../notes/linux/12-ssh-depth-study/12-ssh-depth-study/5-ssh-key-authentication.md)).
 
 ### Step 4: trust the local server's host key
 
@@ -357,7 +357,7 @@ flowchart TD
     T --> D["X11<br/>the server sends graphical windows to the client"]
 ```
 
-OpenSSH adds two more channel types on top of these four. Forwarding is the idea behind the tunnel in [7. File transfer and tunneling](../../notes/linux/12-ssh-depth-study/7-file-transfer-and-tunneling.md).
+OpenSSH adds two more channel types on top of these four. Forwarding is the idea behind the tunnel in [7. File transfer and tunneling](../../../notes/linux/12-ssh-depth-study/7-file-transfer-and-tunneling.md).
 
 ### 7.5 Remote execution and errors
 
@@ -385,10 +385,10 @@ Testing meant turning the local Fedora machine into an SSH server: starting and 
 
 ## 9. Related notes
 
-- [4. Connection handshake](../../notes/linux/12-ssh-depth-study/4-connection-handshake.md): host keys, `known_hosts` and the authentication steps this program performs
-- [5. SSH key authentication](../../notes/linux/12-ssh-depth-study/5-ssh-key-authentication.md): key pairs, `authorized_keys`, permissions
-- [7. File transfer and tunneling](../../notes/linux/12-ssh-depth-study/7-file-transfer-and-tunneling.md): forwarding, the channel idea in practice
-- [8. Practice lab on Fedora](../../notes/linux/12-ssh-depth-study/8-practice-lab.md): the same Fedora machine as both client and server, using the `ssh` command
+- [4. Connection handshake](../../../notes/linux/12-ssh-depth-study/4-connection-handshake.md): host keys, `known_hosts` and the authentication steps this program performs
+- [5. SSH key authentication](../../../notes/linux/12-ssh-depth-study/5-ssh-key-authentication.md): key pairs, `authorized_keys`, permissions
+- [7. File transfer and tunneling](../../../notes/linux/12-ssh-depth-study/7-file-transfer-and-tunneling.md): forwarding, the channel idea in practice
+- [8. Practice lab on Fedora](../../../notes/linux/12-ssh-depth-study/8-practice-lab.md): the same Fedora machine as both client and server, using the `ssh` command
 
 ## 10. What I take from this project
 
@@ -399,4 +399,4 @@ Testing meant turning the local Fedora machine into an SSH server: starting and 
 
 ---
 
-[Back to the SSH chapter](../../notes/linux/12-ssh-depth-study/README.md)
+[Back to the SSH chapter](../../../notes/linux/12-ssh-depth-study/README.md)
